@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine # Use the official image from Docker Hub
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: blockbuster
+    ports:
+      - "5436:5432" # Maps host port 5432 to container port 5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data: # Persists database data even if container is removed
