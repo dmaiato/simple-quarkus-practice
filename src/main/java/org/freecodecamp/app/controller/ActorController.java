@@ -50,6 +50,13 @@ public class ActorController {
         return Response.ok(results).build();
     }
 
+    @DELETE
+    @Path("/{id}")
+    public Response deleteActor(@PathParam("id") long id) {
+        actorService.deleteActor(id);
+        return Response.noContent().build();
+    }
+
     // --- HELPERS ---
 
     private URI getResourceLocation(UriInfo uriInfo, long entityId) {

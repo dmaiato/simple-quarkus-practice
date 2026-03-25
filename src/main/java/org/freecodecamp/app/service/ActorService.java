@@ -27,6 +27,12 @@ public class ActorService {
         return actor;
     }
 
+    @Transactional
+    public void deleteActor(long id) {
+        var actor = getActor(id);
+        actor.delete();
+    }
+
     public Actor getActor(Long id) {
         return (Actor) Actor.findByIdOptional(id).orElseThrow(ActorNotFoundException::new);
     }
